@@ -10,6 +10,10 @@ class StudentSeeder extends Seeder
 {
     public function run(): void
     {
+        if (Student::count() > 0) {
+            return;
+        }
+
         $faker = Faker::create('en_PH');
 
         $courseIds = range(1, 20);

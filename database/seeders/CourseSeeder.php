@@ -33,7 +33,10 @@ class CourseSeeder extends Seeder
         ];
 
         foreach ($courses as $course) {
-            Course::create($course);
+            Course::updateOrCreate(
+                ['code' => $course['code']],
+                $course
+            );
         }
     }
 }

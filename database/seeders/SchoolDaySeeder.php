@@ -9,6 +9,10 @@ class SchoolDaySeeder extends Seeder
 {
     public function run(): void
     {
+        if (SchoolDay::count() > 0) {
+            return;
+        }
+
         $holidays = [
             'New Year\'s Day',
             'Rizal Day',
